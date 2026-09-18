@@ -6,30 +6,30 @@ A clean, beautiful, and distraction-free academic suite featuring an **SGPA Calc
 
 ---
 
-## 🎯 The 5 Core Modules
+## The 5 Core Modules
 
-1. 📘 **SGPA Calculator**:
+1. **SGPA Calculator**:
    - Calculate single semester GPA by entering course names, credit hours, and letter grades.
    - Real-time updates with total credits and earned grade points.
 
-2. 🎓 **CGPA Calculator**:
+2.  **CGPA Calculator**:
    - Calculate cumulative GPA across semesters using semester SGPAs and credit counts.
    - Displays cumulative CGPA, equivalent percentage, and total completed credits.
 
-3. 🔮 **"What If?" Simulator (with Interactive Slider)**:
+3.  **"What If?" Simulator (with Interactive Slider)**:
    - Experiment with hypothetical future grades without altering actual academic records.
    - **Interactive SGPA Slider**: Slide from 0.00 to 10.00 to see real-time impact on graduation CGPA.
    - Quick preset buttons (`10.0`, `9.0`, `8.5`, `8.0`, `7.5`).
    - Side-by-side comparison: Current CGPA vs. Projected CGPA, visual comparison progress bars, and net improvement banner (e.g. `Current: 7.86 -> Projected: 8.09 (+0.23)`).
 
-4. 📝 **Subject-Wise Grade Calculator**:
+4.  **Subject-Wise Grade Calculator**:
    - Compute final subject grades and grade points weighted by:
      - **30%** from **Sessional 1**
      - **45%** from **Sessional 2**
      - **25%** from **Internal**
    - Instant conversion to standard India 10-point letter grades and grade points.
 
-5. 📈 **Simple Academic Progress Graph**:
+5.  **Simple Academic Progress Graph**:
    - Minimalist, aesthetic, high-DPI Canvas graph tracking semester-by-semester SGPA performance.
    - Live summary chips showing Peak SGPA, Average SGPA, and Trajectory trend.
 
@@ -52,7 +52,7 @@ Gradify strictly uses the standard **India 10-point scale**:
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 Since Gradify is built using 100% vanilla web technologies (HTML5, CSS, modern JavaScript), no build tools or installations are needed.
 
@@ -68,7 +68,7 @@ Open [http://localhost:8000](http://localhost:8000) in your web browser.
 
 ---
 
-## 🌐 Free Deployment to GitHub Pages
+##  Free Deployment to GitHub Pages
 
 1. Push this repository to GitHub.
 2. Go to **Settings** &rarr; **Pages**.
@@ -77,5 +77,5 @@ Open [http://localhost:8000](http://localhost:8000) in your web browser.
 
 ---
 
-## 📄 License
+##  License
 This project is open-source under the [MIT License](LICENSE).
