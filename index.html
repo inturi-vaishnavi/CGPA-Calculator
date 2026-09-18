@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Gradify - Clean, fast, and modern CGPA, SGPA, What-If Simulator & Subject Grade Calculator." />
+  <title>Gradify &bull; Simple & Modern Academic Calculator</title>
+
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-wrapper">
+    <!-- Clean Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge">G</div>
+        <div>
+          <h1 class="brand-name">Gradify</h1>
+          <p class="brand-tagline">Academic GPA Suite &bull; India (10 Scale)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Theme Switcher -->
+        <button id="theme-toggle-btn" class="clean-icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button id="reset-all-btn" class="clean-btn btn-subtle" title="Reset sample data">Reset</button>
+      </div>
+    </header>
+
+    <!-- Navigation Filter Bar -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">
+        <span> All Tools</span>
+      </button>
+      <button class="tab-btn" data-filter="module-sgpa" role="tab" aria-selected="false">
+        <span> SGPA Calculator</span>
+      </button>
+      <button class="tab-btn" data-filter="module-cgpa" role="tab" aria-selected="false">
+        <span> CGPA Calculator</span>
+      </button>
+      <button class="tab-btn" data-filter="module-whatif" role="tab" aria-selected="false">
+        <span> &ldquo;What If?&rdquo; Simulator</span>
+      </button>
+      <button class="tab-btn" data-filter="module-subject" role="tab" aria-selected="false">
+        <span> Subject Grade Calculator</span>
+      </button>
+      <button class="tab-btn" data-filter="module-graph" role="tab" aria-selected="false">
+        <span> Academic Progress</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Stream -->
+    <main class="main-content">
+
+      <!-- ================================================================= -->
+      <!-- MODULE 1: SGPA Calculator                                         -->
+      <!-- ================================================================= -->
+      <section id="module-sgpa" class="panel-card app-module">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📘 SGPA Calculator</h2>
+            <p class="panel-desc">Formula: <strong>SGPA = &Sigma;(Grade &times; Credits) &divide; Total Credits</strong>
+            </p>
+          </div>
+          <div class="result-pill">
+            <span class="pill-label">SGPA</span>
+            <span class="pill-val" id="sgpa-live-val">0.00</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clean-table" id="sgpa-table">
+            <thead>
+              <tr>
+                <th style="width: 38%;">Subject / Course Name</th>
+                <th style="width: 18%;">Credits</th>
+                <th style="width: 22%;">Grade</th>
+                <th style="width: 16%; text-align: center;">Grade &times; Credits</th>
+                <th style="width: 6%;"></th>
+              </tr>
+            </thead>
+            <tbody id="sgpa-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <button id="add-sgpa-row-btn" class="clean-btn btn-primary">+ Add Subject</button>
+          <div class="footer-stats">
+            <span>Formula: <span id="sgpa-formula-breakdown">0.0 &divide; 0 = 0.00</span></span>
+            <span class="stat-sep">&bull;</span>
+            <span>Total Credits: <strong id="sgpa-total-credits">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 2: CGPA Calculator                                         -->
+      <!-- ================================================================= -->
+      <section id="module-cgpa" class="panel-card app-module">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title"> CGPA Calculator</h2>
+            <p class="panel-desc">Formula: <strong>CGPA = &Sigma;(Grade &times; Credits) &divide; Total Credits =
+                &Sigma;(SGPA &times; Credits) &divide; Total Credits</strong></p>
+          </div>
+          <div class="result-pill highlight-pill">
+            <span class="pill-label">CGPA</span>
+            <span class="pill-val" id="cgpa-live-val">0.00</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clean-table" id="cgpa-table">
+            <thead>
+              <tr>
+                <th style="width: 38%;">Semester Name</th>
+                <th style="width: 18%;">Semester SGPA</th>
+                <th style="width: 22%;">Credits</th>
+                <th style="width: 16%; text-align: center;">SGPA &times; Credits</th>
+                <th style="width: 6%;"></th>
+              </tr>
+            </thead>
+            <tbody id="cgpa-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <button id="add-cgpa-sem-btn" class="clean-btn btn-primary">+ Add Semester</button>
+          <div class="footer-stats">
+            <span>Formula: <span id="cgpa-formula-breakdown">0.0 &divide; 0 = 0.00</span></span>
+            <span class="stat-sep">&bull;</span>
+            <span>Percentage: <strong id="cgpa-percentage">0.0%</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 3: "What If?" Simulator (with Interactive Slider)          -->
+      <!-- ================================================================= -->
+      <section id="module-whatif" class="panel-card app-module">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title"> &ldquo;What If?&rdquo; Simulator</h2>
+            <p class="panel-desc">Experiment with hypothetical scenarios without touching your actual recorded grades.
+            </p>
+          </div>
+        </div>
+
+        <div class="simulator-body">
+          <!-- Current Baseline Inputs -->
+          <div class="sim-inputs-grid">
+            <div class="field-box">
+              <label for="sim-base-cgpa" class="field-label">Current CGPA</label>
+              <input type="number" id="sim-base-cgpa" step="0.01" min="0" max="10" value="7.86" class="clean-input" />
+              <span class="field-hint">Auto-synced from CGPA calculator or edit manually</span>
+            </div>
+            <div class="field-box">
+              <label for="sim-base-credits" class="field-label">Total Completed Credits</label>
+              <input type="number" id="sim-base-credits" step="1" min="1" max="250" value="40" class="clean-input" />
+              <span class="field-hint">Credits earned so far</span>
+            </div>
+          </div>
+
+          <!-- Interactive SGPA Slider Card -->
+          <div class="slider-container-card">
+            <div class="slider-header-row">
+              <span class="slider-title">What if I get this SGPA next semester?</span>
+              <div class="slider-badge" id="slider-val-badge">9.00 SGPA</div>
+            </div>
+
+            <input type="range" id="sim-sgpa-slider" class="aesthetic-slider" min="0" max="10" step="0.05" value="9.00"
+              aria-label="Next Semester SGPA Slider" />
+
+            <!-- Preset Buttons -->
+            <div class="preset-buttons" id="slider-presets">
+              <button type="button" class="chip-btn" data-val="10.0">10.0 (Max)</button>
+              <button type="button" class="chip-btn active" data-val="9.0">9.0</button>
+              <button type="button" class="chip-btn" data-val="8.5">8.5</button>
+              <button type="button" class="chip-btn" data-val="8.0">8.0</button>
+              <button type="button" class="chip-btn" data-val="7.5">7.5</button>
+            </div>
+
+            <div class="field-box" style="margin-top: 14px;">
+              <label for="sim-next-credits" class="field-label">Next Semester Planned Credits</label>
+              <input type="number" id="sim-next-credits" step="1" min="1" max="40" value="20" class="clean-input"
+                style="max-width: 140px;" />
+            </div>
+          </div>
+
+          <!-- Simulation Outcome -->
+          <div class="sim-outcome-card">
+            <div class="outcome-grid">
+              <div class="outcome-col">
+                <span class="outcome-label">Current CGPA</span>
+                <div class="outcome-number current-color" id="sim-disp-current">7.86</div>
+              </div>
+
+              <div class="outcome-arrow">&rarr;</div>
+
+              <div class="outcome-col">
+                <span class="outcome-label">Projected CGPA</span>
+                <div class="outcome-number projected-color" id="sim-disp-projected">8.09</div>
+              </div>
+            </div>
+
+            <div class="impact-banner" id="sim-impact-banner">
+              <span id="sim-impact-text">+0.23 Net Improvement</span>
+            </div>
+
+            <div class="visual-bars">
+              <div class="bar-row">
+                <span class="bar-tag">Current</span>
+                <div class="bar-bg">
+                  <div class="bar-fill fill-cur" id="bar-cur" style="width: 78.6%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-tag">Projected</span>
+                <div class="bar-bg">
+                  <div class="bar-fill fill-proj" id="bar-proj" style="width: 80.9%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="outcome-note" id="sim-note">
+              Scoring 9.00 SGPA across 20 credits will boost your cumulative CGPA from 7.86 to 8.09.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 4: Subject-Wise Grade Calculator                           -->
+      <!-- ================================================================= -->
+      <section id="module-subject" class="panel-card app-module">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📝 Subject-Wise Grade Calculator</h2>
+            <p class="panel-desc">Weighted as: <strong>30% Sessional 1 + 45% Sessional 2 + 25% Internal</strong>. Choose
+              <em>Absolute</em> (marks 0–100) or <em>Relative</em> (grade letters) per subject.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clean-table" id="subject-calc-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Subject Name</th>
+                <th style="width: 20%;">Sessional 1 (30%)</th>
+                <th style="width: 20%;">Sessional 2 (45%)</th>
+                <th style="width: 20%;">Internal (25%)</th>
+                <th style="width: 12%; text-align: center;">Final Grade</th>
+                <th style="width: 4%;"></th>
+              </tr>
+            </thead>
+            <tbody id="subject-calc-tbody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <button id="add-subject-row-btn" class="clean-btn btn-primary">+ Add Subject</button>
+          <div class="footer-stats">
+            <span>Avg Grade Point: <strong id="subject-avg-score">--</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- MODULE 5: Simple Academic Progress Graph                          -->
+      <!-- ================================================================= -->
+      <section id="module-graph" class="panel-card app-module">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">📈 Academic Progress Graph</h2>
+            <p class="panel-desc">Minimalist, visual trajectory of your semester SGPA performance.</p>
+          </div>
+        </div>
+
+        <div class="graph-canvas-container">
+          <canvas id="progress-canvas"></canvas>
+          <div id="progress-empty" class="graph-empty-state">Add semesters in the CGPA calculator above to see
+            trajectory.</div>
+        </div>
+
+        <div class="graph-stats-footer" id="graph-stats-footer">
+          <div class="graph-chip">
+            <span>Peak SGPA:</span>
+            <strong id="graph-peak-val">--</strong>
+          </div>
+          <div class="graph-chip">
+            <span>Average SGPA:</span>
+            <strong id="graph-avg-val">--</strong>
+          </div>
+          <div class="graph-chip">
+            <span>Trajectory:</span>
+            <strong id="graph-trend-val">--</strong>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="app-footer">
+      <p>Gradify &bull; Simple, Clean & Modern Academic Suite &bull; Saves automatically in your browser</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
