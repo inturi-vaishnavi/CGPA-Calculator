@@ -66,16 +66,7 @@ python -m http.server 8000
 ```
 Open [http://localhost:8000](http://localhost:8000) in your web browser.
 
----
-
-##  Free Deployment to GitHub Pages
-
-1. Push this repository to GitHub.
-2. Go to **Settings** &rarr; **Pages**.
-3. Under **Branch**, select `main` and `/ (root)`, then click **Save**.
-4. Your application will be live within seconds!
-
----
+--
 
 ##  License
 This project is open-source under the [MIT License](LICENSE).
