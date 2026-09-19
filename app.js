@@ -31,29 +31,22 @@
     theme: 'dark',
     // 1. SGPA Calculator Subjects
     sgpaSubjects: [
-      { id: 's1', name: 'Data Structures & Algorithms', credits: 4, grade: 'O' },
-      { id: 's2', name: 'Computer Architecture', credits: 3, grade: 'A+' },
-      { id: 's3', name: 'Discrete Mathematics', credits: 4, grade: 'A' },
-      { id: 's4', name: 'Web Technology Lab', credits: 2, grade: 'O' }
+      { id: 's1', name: '', credits: 0, grade: 'F' }
     ],
     // 2. CGPA Calculator Semesters
     cgpaSemesters: [
-      { id: 'sem1', name: 'Semester 1', sgpa: 7.60, credits: 20 },
-      { id: 'sem2', name: 'Semester 2', sgpa: 8.12, credits: 20 }
+      { id: 'sem1', name: '', sgpa: 0, credits: 0 }
     ],
     // 3. What If Simulator Baseline
     whatIf: {
-      baseCgpa: 7.86,
-      baseCredits: 40,
-      simSgpa: 9.00,
-      nextCredits: 20
+      baseCgpa: 0,
+      baseCredits: 0,
+      simSgpa: 0,
+      nextCredits: 0
     },
-    // 4. Subject Grade Calculator Rows (30% Sessional 1 + 45% Sessional 2 + 25% Internal)
-    // gradingType: 'absolute' → marks 0-100; 'relative' → grade letters weighted by grade points
+    // 4. Subject Grade Calculator Rows
     subjectGrades: [
-      { id: 'sub1', name: 'Operating Systems', gradingType: 'absolute', hasPractical: false, labMarks: 75, sessional1: 85, sessional2: 90, internal: 92 },
-      { id: 'sub2', name: 'Database Systems', gradingType: 'absolute', hasPractical: false, labMarks: 75, sessional1: 92, sessional2: 95, internal: 90 },
-      { id: 'sub3', name: 'Computer Networks', gradingType: 'relative', hasPractical: true, labMarks: 82, sessional1: 'A', sessional2: 'A+', internal: 'O' }
+      { id: 'sub1', name: '', gradingType: 'absolute', hasPractical: false, labMarks: 0, sessional1: 0, sessional2: 0, internal: 0 }
     ]
   };
 
