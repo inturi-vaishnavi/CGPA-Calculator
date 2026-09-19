@@ -1,12 +1,4 @@
-/**
- * Gradify - Simple, Clean & Modern Academic GPA Suite
- * Modules:
- * 1. SGPA Calculator
- * 2. CGPA Calculator
- * 3. "What If?" Simulator (with Interactive Slider)
- * 4. Subject-Wise Grade Calculator
- * 5. Simple Academic Progress Graph
- */
+
 
 (() => {
   'use strict';
@@ -18,14 +10,14 @@
     name: 'India',
     max: 10,
     grades: [
-      { letter: 'O',  points: 10.0, minMarks: 91 },
-      { letter: 'A+', points: 9.0,  minMarks: 81 },
-      { letter: 'A',  points: 8.0,  minMarks: 71 },
-      { letter: 'B+', points: 7.0,  minMarks: 61 },
-      { letter: 'B',  points: 6.0,  minMarks: 51 },
-      { letter: 'C',  points: 5.0,  minMarks: 41 },
-      { letter: 'P',  points: 4.0,  minMarks: 35 },
-      { letter: 'F',  points: 0.0,  minMarks: 0  }
+      { letter: 'O', points: 10.0, minMarks: 91 },
+      { letter: 'A+', points: 9.0, minMarks: 81 },
+      { letter: 'A', points: 8.0, minMarks: 71 },
+      { letter: 'B+', points: 7.0, minMarks: 61 },
+      { letter: 'B', points: 6.0, minMarks: 51 },
+      { letter: 'C', points: 5.0, minMarks: 41 },
+      { letter: 'P', points: 4.0, minMarks: 35 },
+      { letter: 'F', points: 0.0, minMarks: 0 }
     ]
   };
 
@@ -522,9 +514,9 @@
     const scale = getActiveScale();
     if (sub.gradingType === 'relative') {
       // Theory: weighted grade points from grade letters (30% S1 + 45% S2 + 25% Internal)
-      const s1gp   = getGradePoints(sub.sessional1);
-      const s2gp   = getGradePoints(sub.sessional2);
-      const intgp  = getGradePoints(sub.internal);
+      const s1gp = getGradePoints(sub.sessional1);
+      const s2gp = getGradePoints(sub.sessional2);
+      const intgp = getGradePoints(sub.internal);
       const theoryGP = (0.30 * s1gp) + (0.45 * s2gp) + (0.25 * intgp);
 
       let finalGP, displayTotal;
@@ -532,11 +524,11 @@
       if (sub.hasPractical) {
         // Lab is always absolute: marks 0-100 → grade points via absolute lookup
         const labMarks = parseFloat(sub.labMarks) || 0;
-        const labGP   = getGradeFromMarks(labMarks).points;
-        finalGP      = (0.70 * theoryGP) + (0.30 * labGP);
+        const labGP = getGradeFromMarks(labMarks).points;
+        finalGP = (0.70 * theoryGP) + (0.30 * labGP);
         displayTotal = `${finalGP.toFixed(2)} GP (T+L)`;
       } else {
-        finalGP      = theoryGP;
+        finalGP = theoryGP;
         displayTotal = `${theoryGP.toFixed(2)} GP`;
       }
 
@@ -549,10 +541,10 @@
       return { total: finalGP, displayTotal, gradeObj, isRelative: true };
     } else {
       // Absolute: marks-based weighted total
-      const s1    = parseFloat(sub.sessional1) || 0;
-      const s2    = parseFloat(sub.sessional2) || 0;
-      const intern = parseFloat(sub.internal)  || 0;
-      const total  = (0.30 * s1) + (0.45 * s2) + (0.25 * intern);
+      const s1 = parseFloat(sub.sessional1) || 0;
+      const s2 = parseFloat(sub.sessional2) || 0;
+      const intern = parseFloat(sub.internal) || 0;
+      const total = (0.30 * s1) + (0.45 * s2) + (0.25 * intern);
       const gradeObj = getGradeFromMarks(total);
       return { total, displayTotal: total.toFixed(1) + ' / 100', gradeObj, isRelative: false };
     }
@@ -824,11 +816,11 @@
       const sub = state.subjectGrades.find(s => s.id === id);
       if (!sub) return;
 
-      if (e.target.classList.contains('sub-calc-name'))    sub.name      = e.target.value;
-      if (e.target.classList.contains('sub-calc-s1'))      sub.sessional1 = parseFloat(e.target.value) || 0;
-      if (e.target.classList.contains('sub-calc-s2'))      sub.sessional2 = parseFloat(e.target.value) || 0;
-      if (e.target.classList.contains('sub-calc-internal')) sub.internal  = parseFloat(e.target.value) || 0;
-      if (e.target.classList.contains('sub-calc-lab'))     sub.labMarks  = parseFloat(e.target.value) || 0;
+      if (e.target.classList.contains('sub-calc-name')) sub.name = e.target.value;
+      if (e.target.classList.contains('sub-calc-s1')) sub.sessional1 = parseFloat(e.target.value) || 0;
+      if (e.target.classList.contains('sub-calc-s2')) sub.sessional2 = parseFloat(e.target.value) || 0;
+      if (e.target.classList.contains('sub-calc-internal')) sub.internal = parseFloat(e.target.value) || 0;
+      if (e.target.classList.contains('sub-calc-lab')) sub.labMarks = parseFloat(e.target.value) || 0;
 
       const { displayTotal, gradeObj, isRelative } = calculateSubjectResult(sub);
       const badgeCell = row.querySelector('.grade-badge-cell');
@@ -848,9 +840,9 @@
       const sub = state.subjectGrades.find(s => s.id === id);
       if (!sub) return;
 
-      if (e.target.classList.contains('sub-calc-s1-grade'))  sub.sessional1 = e.target.value;
-      if (e.target.classList.contains('sub-calc-s2-grade'))  sub.sessional2 = e.target.value;
-      if (e.target.classList.contains('sub-calc-int-grade')) sub.internal   = e.target.value;
+      if (e.target.classList.contains('sub-calc-s1-grade')) sub.sessional1 = e.target.value;
+      if (e.target.classList.contains('sub-calc-s2-grade')) sub.sessional2 = e.target.value;
+      if (e.target.classList.contains('sub-calc-int-grade')) sub.internal = e.target.value;
 
       const { displayTotal, gradeObj, isRelative } = calculateSubjectResult(sub);
       const badgeCell = row.querySelector('.grade-badge-cell');
@@ -882,15 +874,15 @@
         if (sub.gradingType === newType) return;
         sub.gradingType = newType;
         if (newType === 'relative') {
-          sub.sessional1   = 'B+';
-          sub.sessional2   = 'A';
-          sub.internal     = 'A+';
+          sub.sessional1 = 'B+';
+          sub.sessional2 = 'A';
+          sub.internal = 'A+';
           sub.hasPractical = sub.hasPractical ?? false;
-          sub.labMarks     = sub.labMarks ?? 75;
+          sub.labMarks = sub.labMarks ?? 75;
         } else {
           sub.sessional1 = 75;
           sub.sessional2 = 80;
-          sub.internal   = 85;
+          sub.internal = 85;
         }
         renderSubjectGradeTable();
       }
