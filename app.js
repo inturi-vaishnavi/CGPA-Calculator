@@ -1,128 +1,130 @@
-
-
 (() => {
-  'use strict';
+        'use strict';
 
-  // --------------------------------------------------------------------------
-  // 1. Grading Scale: India (10-Point System)
-  // --------------------------------------------------------------------------
-  const GRADING_SCALE = {
-    name: 'India',
-    max: 10,
-    grades: [
-      { letter: 'O', points: 10.0, minMarks: 91 },
-      { letter: 'A+', points: 9.0, minMarks: 81 },
-      { letter: 'A', points: 8.0, minMarks: 71 },
-      { letter: 'B+', points: 7.0, minMarks: 61 },
-      { letter: 'B', points: 6.0, minMarks: 51 },
-      { letter: 'C', points: 5.0, minMarks: 41 },
-      { letter: 'P', points: 4.0, minMarks: 35 },
-      { letter: 'F', points: 0.0, minMarks: 0 }
-    ]
-  };
+        // --------------------------------------------------------------------------
+        // 1. Grading Scale: India (10-Point System)
+        // --------------------------------------------------------------------------
+        const GRADING_SCALE = {
+            name: 'India',
+            max: 10,
+            grades: [
+                { letter: 'O', points: 10.0, minMarks: 90 },
+                { letter: 'A+', points: 9.0, minMarks: 80 },
+                { letter: 'A', points: 8.0, minMarks: 70 },
+                { letter: 'B+', points: 7.0, minMarks: 60 },
+                { letter: 'B', points: 6.0, minMarks: 50 },
+                { letter: 'C', points: 5.0, minMarks: 40 },
+                { letter: 'P', points: 4.0, minMarks: 35 },
+                { letter: 'F', points: 0.0, minMarks: 0 }
+            ]
+        };
 
-  const STORAGE_KEY = 'gradify_clean_suite_v1';
+        const STORAGE_KEY = 'gradify_clean_suite_v1';
 
-  // --------------------------------------------------------------------------
-  // 2. Default State
-  // --------------------------------------------------------------------------
-  const DEFAULT_STATE = {
-    scale: 'scale10',
-    theme: 'dark',
-    // 1. SGPA Calculator Subjects
-    sgpaSubjects: [
-      { id: 's1', name: '', credits: 0, grade: 'F' }
-    ],
-    // 2. CGPA Calculator Semesters
-    cgpaSemesters: [
-      { id: 'sem1', name: '', sgpa: 0, credits: 0 }
-    ],
-    // 3. What If Simulator Baseline
-    whatIf: {
-      baseCgpa: 0,
-      baseCredits: 0,
-      simSgpa: 0,
-      nextCredits: 0
-    },
-    // 4. Subject Grade Calculator Rows
-    subjectGrades: [
-      { id: 'sub1', name: '', gradingType: 'absolute', hasPractical: false, labMarks: 0, sessional1: 0, sessional2: 0, internal: 0 }
-    ]
-  };
+        // --------------------------------------------------------------------------
+        // 2. Default State
+        // --------------------------------------------------------------------------
+        const DEFAULT_STATE = {
+            scale: 'scale10',
+            theme: 'dark',
+            // 1. SGPA Calculator Subjects
+            sgpaSubjects: [
+                { id: 's1', name: '', credits: 0, grade: 'F' }
+            ],
+            // 2. CGPA Calculator Semesters
+            cgpaSemesters: [
+                { id: 'sem1', name: '', sgpa: 0, credits: 0 }
+            ],
+            // 3. What If Simulator Baseline
+            whatIf: {
+                baseCgpa: 7.86,
+                baseCredits: 40,
+                simSgpa: 9,
+                nextCredits: 20
+            },
+            // 4. Subject Grade Calculator Rows
+            subjectGrades: [
+                { id: 'sub1', name: '', gradingType: 'absolute', hasPractical: false, labMarks: 0, sessional1: 0, sessional2: 0, internal: 0 }
+            ]
+        };
 
-  let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
 
-  // --------------------------------------------------------------------------
-  // 3. Helpers
-  // --------------------------------------------------------------------------
-  const uid = () => 'id_' + Math.random().toString(36).substring(2, 11);
+        // --------------------------------------------------------------------------
+        // 3. Helpers
+        // --------------------------------------------------------------------------
+        const uid = () => 'id_' + Math.random().toString(36).substring(2, 11);
 
-  const getActiveScale = () => GRADING_SCALE;
+        const getActiveScale = () => GRADING_SCALE;
 
-  const getGradePoints = (gradeLetter) => {
-    const found = getActiveScale().grades.find(g => g.letter === gradeLetter);
-    return found ? found.points : 0;
-  };
+        const getGradePoints = (gradeLetter) => {
+            const found = getActiveScale().grades.find(g => g.letter === gradeLetter);
+            return found ? found.points : 0;
+        };
 
-  const getGradeFromMarks = (totalMarks) => {
-    const scale = getActiveScale();
-    for (const g of scale.grades) {
-      if (totalMarks >= g.minMarks) {
-        return g;
-      }
-    }
-    return scale.grades[scale.grades.length - 1];
-  };
+        const getGradeFromMarks = (totalMarks) => {
+            const scale = getActiveScale();
+            for (const g of scale.grades) {
+                if (totalMarks >= g.minMarks) {
+                    return g;
+                }
+            }
+            return scale.grades[scale.grades.length - 1];
+        };
 
-  const saveState = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      console.warn('Could not save to localStorage', e);
-    }
-  };
+        const saveState = () => {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Could not save to localStorage', e);
+            }
+        };
 
-  const loadState = () => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // Migrate old data: if rows missing sessional1 or gradingType, reset
-        if (parsed.subjectGrades && parsed.subjectGrades.length > 0) {
-          const firstRow = parsed.subjectGrades[0];
-          if (firstRow.sessional1 === undefined || firstRow.gradingType === undefined) {
-            parsed.subjectGrades = DEFAULT_STATE.subjectGrades;
-          } else {
-            // Ensure newer fields have defaults for older saved data
-            parsed.subjectGrades = parsed.subjectGrades.map(sub => ({
-              hasPractical: false,
-              labMarks: 75,
-              ...sub
-            }));
-          }
-        }
-        state = { ...DEFAULT_STATE, ...parsed };
-      }
-    } catch (e) {
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
-  };
+        const loadState = () => {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    // Migrate old data: if rows missing sessional1 or gradingType, reset
+                    if (parsed.subjectGrades && parsed.subjectGrades.length > 0) {
+                        const firstRow = parsed.subjectGrades[0];
+                        if (firstRow.sessional1 === undefined || firstRow.gradingType === undefined) {
+                            parsed.subjectGrades = DEFAULT_STATE.subjectGrades;
+                        } else {
+                            // Ensure newer fields have defaults for older saved data
+                            parsed.subjectGrades = parsed.subjectGrades.map(sub => ({
+                                hasPractical: false,
+                                labMarks: 75,
+                                ...sub
+                            }));
+                        }
+                    }
+                    state = {
+                        ...DEFAULT_STATE,
+                        ...parsed,
+                        whatIf: {...DEFAULT_STATE.whatIf, ...(parsed.whatIf || {}) }
+                    };
+                }
+            } catch (e) {
+                state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        };
 
-  // --------------------------------------------------------------------------
-  // 4. Module 1: SGPA Calculator
-  // --------------------------------------------------------------------------
-  const renderSgpaTable = () => {
-    const tbody = document.getElementById('sgpa-tbody');
-    if (!tbody) return;
+        // --------------------------------------------------------------------------
+        // 4. Module 1: SGPA Calculator
+        // --------------------------------------------------------------------------
+        const renderSgpaTable = () => {
+                const tbody = document.getElementById('sgpa-tbody');
+                if (!tbody) return;
 
-    const scale = getActiveScale();
+                const scale = getActiveScale();
 
-    tbody.innerHTML = state.sgpaSubjects.map(sub => {
-      const c = parseFloat(sub.credits) || 0;
-      const gp = getGradePoints(sub.grade);
-      const rowPoints = (c * gp).toFixed(1);
+                tbody.innerHTML = state.sgpaSubjects.map(sub => {
+                            const c = parseFloat(sub.credits) || 0;
+                            const gp = getGradePoints(sub.grade);
+                            const rowPoints = (c * gp).toFixed(1);
 
-      return `
+                            return `
         <tr data-id="${sub.id}">
           <td>
             <input type="text" class="clean-input sub-name" placeholder="Subject Name" value="${escapeHtml(sub.name)}" />
@@ -922,6 +924,11 @@
   const init = () => {
     loadState();
     document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+
+    document.getElementById('sim-base-cgpa').value = state.whatIf.baseCgpa;
+    document.getElementById('sim-base-credits').value = state.whatIf.baseCredits;
+    document.getElementById('sim-sgpa-slider').value = state.whatIf.simSgpa;
+    document.getElementById('sim-next-credits').value = state.whatIf.nextCredits;
 
     renderSgpaTable();
     renderCgpaTable();
