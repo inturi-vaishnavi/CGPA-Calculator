@@ -57,14 +57,17 @@ Gradify strictly uses the standard **India 10-point scale**:
 Since Gradify is built using 100% vanilla web technologies (HTML5, CSS, modern JavaScript), no build tools or installations are needed.
 
 ### Running Locally
-```bash
-# On Windows:
-Start-Process "index.html"
-
-# Or with Python:
+Start a local web server from the project folder:
+```powershell
 python -m http.server 8000
 ```
-Open [http://localhost:8000](http://localhost:8000) in your web browser.
+
+Keep that terminal open, then open [http://localhost:8000](http://localhost:8000) in your browser. On Windows, you can open it with:
+```powershell
+Start-Process "http://localhost:8000"
+```
+
+Alternatively, open `index.html` directly in a browser. This does not start a server, so the localhost link above will not work in that mode.
 
 --
 
