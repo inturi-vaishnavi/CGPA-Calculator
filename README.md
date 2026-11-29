@@ -4,7 +4,15 @@ A clean, beautiful, and distraction-free academic suite featuring an **SGPA Calc
 
 ![Gradify Preview](https://img.shields.io/badge/License-MIT-blue.svg) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/Vanilla_CSS3-1572B6?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/Vanilla_JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 
----
+
+## 🌐 Live Demo
+
+Experience Gradify here:
+
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Visit_Website-brightgreen?style=for-the-badge)](https://inturi-vaishnavi.github.io/CGPA-Calculator/)
+
+🔗 **Website:** https://inturi-vaishnavi.github.io/CGPA-Calculator/
+
 
 ##  The 5 Core Modules
 
